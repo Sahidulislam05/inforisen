@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg-dark: #000000;
+  --color-surface-dark: #0a0a0a;
+  --color-surface-card: #111111;
+  --color-dark-white: #f7f2f2;
+  --color-dark-body: #d2d2d2;
+  --color-primary-orange: #ff8a3d;
+  --color-primary-orange-deep: #fe6511;
+  --color-primary-black: #231f20;
+  --color-primary-teal: #388379;
+  --color-border-warm: #8f542e;
+  --color-border-gold: #fdf5a6;
+
+  --font-sans: var(--font-geist-sans), "Geist", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", monospace;
+  --font-display: var(--font-poetsen-one), "Poetsen One", sans-serif;
+  --font-inter: var(--font-inter), "Inter", sans-serif;
+
+  --spacing-container: 1400px;
+}
+
+@layer base {
+  html {
+    background-color: #000000;
+    color: #f7f2f2;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #000000;
+    color: #f7f2f2;
+    overflow-x: hidden;
+  }
+}
+
+/* 1. Gradient border utility */
+.gradient-border {
+  position: relative;
+  border: 1px solid rgba(143, 84, 46, 0.55);
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(253, 245, 166, 0.55),
+    rgba(255, 138, 61, 0.45),
+    rgba(143, 84, 46, 0.25)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* 2. Primary CTA button utility */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ff8a3d 0%, #fe6511 100%);
+  border: 1px solid rgba(255, 162, 96, 0.55);
+  color: #ffffff;
+  font-weight: 500;
+  box-shadow:
+    0 6px 26px rgba(254, 101, 17, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition:
+    filter 150ms ease,
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    0 8px 34px rgba(255, 138, 61, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* 3. Ghost button utility */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 10px;
+  background: rgba(15, 11, 9, 0.85);
+  border: 1px solid rgba(143, 84, 46, 0.65);
+  color: #f7f2f2;
+  font-weight: 500;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 138, 61, 0.12);
+  border-color: rgba(255, 138, 61, 0.75);
+  color: #ffffff;
+}
+
+/* 4. Glow divider utility */
+.glow-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 138, 61, 0.2) 20%,
+    rgba(253, 245, 166, 0.75) 50%,
+    rgba(255, 138, 61, 0.2) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 16px rgba(255, 138, 61, 0.45);
+}
+
+/* Hide scrollbars for horizontal tab strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
